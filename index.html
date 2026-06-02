@@ -3,1080 +3,1232 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vertex Solutions — Presença Digital que Vende</title>
-  <meta name="description" content="Sites, lojas online, cardápios digitais e chatbots que transformam empresas. Pare de perder clientes por falta de presença digital profissional." />
-
-  <!-- Fonts -->
+  <title>Vertex Solutions — Soluções Digitais que Vendem por Você</title>
+  <meta name="description" content="Criamos sites, lojas online, cardápios digitais e automações com chatbots para ajudar sua empresa a vender mais e atender melhor." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            display: ['"Bodoni Moda"', 'Georgia', 'serif'],
-            body: ['Jost', 'sans-serif'],
-          },
           colors: {
-            dark: {
-              900: '#0A0908',
-              800: '#12100E',
-              700: '#1C1917',
-              600: '#292524',
-              500: '#44403C',
-            },
-            gold: {
-              300: '#FDE68A',
-              400: '#FBBF24',
-              500: '#CA8A04',
-              600: '#A16207',
-            },
-            stone: {
-              100: '#F5F5F4',
-              200: '#E7E5E4',
-              400: '#A8A29E',
-              500: '#78716C',
-            }
+            primary: '#1E40AF',
+            'primary-dark': '#1E3A8A',
+            'primary-light': '#3B82F6',
+            accent: '#F97316',
+            surface: '#F8FAFF',
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Open Sans', 'sans-serif'],
           },
           animation: {
-            'fade-up': 'fadeUp 0.7s ease-out forwards',
-            'fade-in': 'fadeIn 0.6s ease-out forwards',
-            'line-grow': 'lineGrow 1.2s ease-out forwards',
+            'fade-up': 'fadeUp 0.7s ease forwards',
+            'fade-in': 'fadeIn 0.6s ease forwards',
             'float': 'float 6s ease-in-out infinite',
-            'pulse-gold': 'pulseGold 3s ease-in-out infinite',
-            'counter': 'counter 2s ease-out forwards',
+            'pulse-slow': 'pulse 3s ease-in-out infinite',
+            'slide-right': 'slideRight 0.8s ease forwards',
+            'slide-left': 'slideLeft 0.8s ease forwards',
+            'counter': 'counter 2s ease forwards',
+            'shimmer': 'shimmer 2.5s infinite',
+            'spin-slow': 'spin 8s linear infinite',
+            'bounce-slow': 'bounce 2s infinite',
           },
           keyframes: {
             fadeUp: {
-              '0%': { opacity: '0', transform: 'translateY(32px)' },
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
               '100%': { opacity: '1', transform: 'translateY(0)' },
             },
             fadeIn: {
               '0%': { opacity: '0' },
               '100%': { opacity: '1' },
             },
-            lineGrow: {
-              '0%': { width: '0%' },
-              '100%': { width: '100%' },
-            },
             float: {
               '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-16px)' },
+              '50%': { transform: 'translateY(-20px)' },
             },
-            pulseGold: {
-              '0%, 100%': { boxShadow: '0 0 0 0 rgba(202, 138, 4, 0)' },
-              '50%': { boxShadow: '0 0 40px 8px rgba(202, 138, 4, 0.25)' },
-            }
-          }
-        }
-      }
-    }
+            slideRight: {
+              '0%': { opacity: '0', transform: 'translateX(-40px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            slideLeft: {
+              '0%': { opacity: '0', transform: 'translateX(40px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% center' },
+              '100%': { backgroundPosition: '200% center' },
+            },
+          },
+        },
+      },
+    };
   </script>
-
   <style>
     * { box-sizing: border-box; }
 
-    html { font-family: 'Jost', sans-serif; }
-
     body {
-      background-color: #0A0908;
-      color: #E7E5E4;
+      font-family: 'Open Sans', sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
       overflow-x: hidden;
     }
 
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+    h1, h2, h3, h4, h5 {
+      font-family: 'Poppins', sans-serif;
     }
 
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: #0A0908; }
-    ::-webkit-scrollbar-thumb { background: #CA8A04; border-radius: 2px; }
+    /* Navbar */
+    .navbar-blur {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255,255,255,0.85);
+      border-bottom: 1px solid rgba(30,64,175,0.08);
+    }
 
-    /* Noise texture overlay */
-    body::before {
+    /* Hero gradient mesh */
+    .hero-bg {
+      background: #F8FAFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg::before {
       content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+      border-radius: 50%;
       pointer-events: none;
-      z-index: 999;
-      opacity: 0.4;
     }
 
-    /* Gold gradient text */
-    .text-gradient {
-      background: linear-gradient(135deg, #FBBF24 0%, #CA8A04 50%, #FDE68A 100%);
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(30,64,175,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 50%, #1E40AF 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      animation: shimmer 3s linear infinite;
     }
 
-    /* Glass card */
-    .glass {
-      background: rgba(28, 25, 23, 0.7);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(202, 138, 4, 0.15);
+    /* Service cards */
+    .service-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: default;
     }
 
-    .glass-light {
-      background: rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 60px rgba(30,64,175,0.12);
+      border-color: #1E40AF;
     }
 
-    /* Reveal on scroll */
+    .service-icon-wrapper {
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover .service-icon-wrapper {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    /* Portfolio cards */
+    .portfolio-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+
+    .portfolio-overlay {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .portfolio-card:hover .portfolio-overlay {
+      opacity: 1;
+    }
+
+    /* Testimonial cards */
+    .testimonial-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(30,64,175,0.1);
+    }
+
+    /* Floating WhatsApp button */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 1000;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+    }
+
+    .whatsapp-pulse {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(37,211,102,0.4);
+      animation: whatsapp-ping 2s ease-out infinite;
+    }
+
+    @keyframes whatsapp-ping {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    /* Stats counter */
+    .stat-number {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+    }
+
+    /* Section divider */
+    .section-divider {
+      width: 60px;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #1E40AF, #3B82F6);
+    }
+
+    /* CTA section */
+    .cta-bg {
+      background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 50%, #1E40AF 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Intersection observer animations */
     .reveal {
       opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
+
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
 
-    /* Gold line */
-    .gold-line {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #CA8A04, transparent);
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
-    /* Service card hover */
-    .service-card {
-      transition: transform 0.3s ease-out, border-color 0.3s ease-out, box-shadow 0.3s ease-out;
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
     }
-    .service-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(202, 138, 4, 0.5);
-      box-shadow: 0 20px 60px rgba(202, 138, 4, 0.12);
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .delay-100 { transition-delay: 0.1s; }
+    .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; }
+    .delay-400 { transition-delay: 0.4s; }
+    .delay-500 { transition-delay: 0.5s; }
 
     /* Btn primary */
     .btn-primary {
-      background: linear-gradient(135deg, #CA8A04, #A16207);
-      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, filter 0.2s ease-out;
+      background: linear-gradient(135deg, #1E40AF, #3B82F6);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      border: none;
     }
+
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(202, 138, 4, 0.4);
-      filter: brightness(1.1);
+      box-shadow: 0 10px 30px rgba(30,64,175,0.35);
+      opacity: 0.95;
     }
-    .btn-primary:active { transform: translateY(0); }
 
-    /* Btn outline */
     .btn-outline {
-      border: 1px solid rgba(202, 138, 4, 0.5);
-      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      background: transparent;
+      color: #1E40AF;
+      padding: 13px 30px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      border: 2px solid #1E40AF;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
     }
+
     .btn-outline:hover {
-      border-color: #CA8A04;
-      background: rgba(202, 138, 4, 0.1);
+      background: #1E40AF;
+      color: white;
       transform: translateY(-2px);
     }
 
-    /* Nav link */
-    .nav-link {
-      position: relative;
-      transition: color 0.2s ease-out;
+    /* Tag badge */
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(30,64,175,0.08);
+      color: #1E40AF;
+      border: 1px solid rgba(30,64,175,0.2);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
     }
-    .nav-link::after {
+
+    /* Mobile nav */
+    #mobile-menu {
+      transition: all 0.3s ease;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #1E40AF; border-radius: 3px; }
+
+    /* Hero floating card */
+    .hero-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      padding: 20px;
+      border: 1px solid rgba(30,64,175,0.1);
+    }
+
+    /* Grid pattern background */
+    .grid-pattern {
+      background-image:
+        linear-gradient(rgba(30,64,175,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,64,175,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Process steps */
+    .process-step {
+      position: relative;
+    }
+
+    .process-step:not(:last-child)::after {
       content: '';
       position: absolute;
-      bottom: -2px; left: 0;
-      width: 0; height: 1px;
-      background: #CA8A04;
-      transition: width 0.3s ease-out;
-    }
-    .nav-link:hover::after { width: 100%; }
-    .nav-link:hover { color: #FBBF24; }
-
-    /* Hero glow orbs */
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      pointer-events: none;
+      top: 28px;
+      left: calc(50% + 28px);
+      width: calc(100% - 56px);
+      height: 2px;
+      background: linear-gradient(90deg, #1E40AF, #3B82F6);
+      opacity: 0.3;
     }
 
-    /* Count animation */
-    .count-num {
-      display: inline-block;
+    @media (max-width: 768px) {
+      .process-step:not(:last-child)::after {
+        display: none;
+      }
     }
 
-    /* Testimonial carousel */
-    .testimonial-track {
-      display: flex;
-      gap: 24px;
-      animation: slideLeft 40s linear infinite;
-    }
-    .testimonial-track:hover { animation-play-state: paused; }
-    @keyframes slideLeft {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    /* Smooth scroll offset */
+    section[id] {
+      scroll-margin-top: 80px;
     }
 
-    /* Accordion */
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease-out, padding 0.3s ease-out;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
-    .faq-item.open .faq-answer {
-      max-height: 300px;
-    }
-    .faq-icon {
-      transition: transform 0.3s ease-out;
-    }
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-    }
-
-    /* Mobile menu */
-    #mobile-menu {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease-out;
-    }
-    #mobile-menu.open {
-      max-height: 400px;
-    }
-
-    /* Floating WhatsApp */
-    .whatsapp-fab {
-      animation: pulseGold 3s ease-in-out infinite;
-    }
-    @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-      50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0.15); }
-    }
-
-    /* Grid background */
-    .grid-bg {
-      background-image: linear-gradient(rgba(202, 138, 4, 0.04) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(202, 138, 4, 0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-
-    /* Star rating */
-    .star { color: #FBBF24; }
   </style>
 </head>
 <body>
 
-  <!-- ========== NAVBAR ========== -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" aria-label="Navegação principal">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-18 py-4">
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar-blur fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-[72px]">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group" aria-label="Vertex Solutions">
+        <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="white" opacity="0.9"/>
+            <path d="M2 17l10 5 10-5" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <path d="M2 12l10 5 10-5" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <span class="font-heading font-700 text-xl text-slate-900">Vertex<span class="text-primary font-800"> Solutions</span></span>
+      </a>
 
-        <!-- Logo -->
-        <a href="#" class="flex items-center gap-3 cursor-pointer" aria-label="Vertex Solutions - Início">
-          <div class="w-9 h-9 relative flex-shrink-0">
-            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <polygon points="18,2 34,32 2,32" stroke="url(#gold-grad)" stroke-width="2" fill="none"/>
-              <polygon points="18,10 28,28 8,28" fill="url(#gold-grad)" opacity="0.3"/>
-              <defs>
-                <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FBBF24"/>
-                  <stop offset="100%" stop-color="#CA8A04"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="font-display font-600 text-xl tracking-wide text-stone-100">Vertex<span class="text-gradient"> Solutions</span></span>
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#servicos" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors duration-200 font-body">Serviços</a>
+        <a href="#portfolio" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors duration-200 font-body">Portfólio</a>
+        <a href="#processo" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors duration-200 font-body">Como Funciona</a>
+        <a href="#depoimentos" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors duration-200 font-body">Depoimentos</a>
+      </div>
+
+      <!-- CTA + Mobile toggle -->
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/5579998532051?text=Olá!%20Quero%20saber%20mais%20sobre%20as%20soluções%20digitais%20da%20Vertex%20Solutions." target="_blank" rel="noopener noreferrer" class="btn-primary hidden md:inline-flex text-sm py-2.5 px-5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
         </a>
-
-        <!-- Desktop nav -->
-        <ul class="hidden md:flex items-center gap-8 font-body text-sm font-400 text-stone-400" role="list">
-          <li><a href="#servicos" class="nav-link cursor-pointer">Serviços</a></li>
-          <li><a href="#cases" class="nav-link cursor-pointer">Cases</a></li>
-          <li><a href="#depoimentos" class="nav-link cursor-pointer">Clientes</a></li>
-          <li><a href="#faq" class="nav-link cursor-pointer">FAQ</a></li>
-        </ul>
-
-        <!-- CTA desktop -->
-        <a href="https://wa.me/5579998532051?text=Olá!%20Quero%20saber%20mais%20sobre%20os%20serviços%20da%20Vertex%20Solutions."
-           target="_blank" rel="noopener noreferrer"
-           class="hidden md:flex btn-primary cursor-pointer items-center gap-2 px-5 py-2.5 rounded-full font-body text-sm font-600 text-white"
-           aria-label="Falar no WhatsApp">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Falar Agora
-        </a>
-
-        <!-- Hamburger -->
-        <button id="menu-toggle" class="md:hidden cursor-pointer p-2 text-stone-400 hover:text-gold-400 transition-colors" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button id="mobile-toggle" aria-label="Abrir menu" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">
+          <svg id="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" class="hidden"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
+    </nav>
 
-      <!-- Mobile menu -->
-      <div id="mobile-menu" role="navigation" aria-label="Menu mobile">
-        <ul class="flex flex-col gap-1 pb-4 font-body text-sm text-stone-400" role="list">
-          <li><a href="#servicos" class="block px-3 py-2.5 hover:text-gold-400 transition-colors cursor-pointer rounded-lg hover:bg-white/5">Serviços</a></li>
-          <li><a href="#cases" class="block px-3 py-2.5 hover:text-gold-400 transition-colors cursor-pointer rounded-lg hover:bg-white/5">Cases</a></li>
-          <li><a href="#depoimentos" class="block px-3 py-2.5 hover:text-gold-400 transition-colors cursor-pointer rounded-lg hover:bg-white/5">Clientes</a></li>
-          <li><a href="#faq" class="block px-3 py-2.5 hover:text-gold-400 transition-colors cursor-pointer rounded-lg hover:bg-white/5">FAQ</a></li>
-          <li class="pt-2">
-            <a href="https://wa.me/5579998532051?text=Olá!%20Quero%20saber%20mais%20sobre%20os%20serviços%20da%20Vertex%20Solutions."
-               target="_blank" rel="noopener noreferrer"
-               class="btn-primary cursor-pointer flex items-center justify-center gap-2 px-5 py-3 rounded-full font-600 text-white text-sm"
-               aria-label="Falar no WhatsApp">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Falar no WhatsApp
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-6 py-4 flex flex-col gap-4">
+      <a href="#servicos" class="text-sm font-medium text-slate-700 hover:text-primary py-1 transition-colors" onclick="closeMobile()">Serviços</a>
+      <a href="#portfolio" class="text-sm font-medium text-slate-700 hover:text-primary py-1 transition-colors" onclick="closeMobile()">Portfólio</a>
+      <a href="#processo" class="text-sm font-medium text-slate-700 hover:text-primary py-1 transition-colors" onclick="closeMobile()">Como Funciona</a>
+      <a href="#depoimentos" class="text-sm font-medium text-slate-700 hover:text-primary py-1 transition-colors" onclick="closeMobile()">Depoimentos</a>
+      <a href="https://wa.me/5579998532051?text=Olá!%20Quero%20saber%20mais%20sobre%20as%20soluções%20digitais%20da%20Vertex%20Solutions." target="_blank" rel="noopener noreferrer" class="btn-primary justify-center text-sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero-bg grid-pattern min-h-screen flex items-center pt-[72px]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+        <!-- Left: Text -->
+        <div>
+          <div class="tag-badge mb-6 reveal" style="transition-delay:0.05s">
+            <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+            Agência Digital Premium
+          </div>
+          <h1 class="font-heading font-800 text-5xl sm:text-6xl lg:text-[64px] leading-tight text-slate-900 mb-6 reveal" style="transition-delay:0.1s">
+            Soluções digitais<br/>
+            <span class="gradient-text">que vendem</span><br/>
+            por você
+          </h1>
+          <p class="text-lg text-slate-600 leading-relaxed max-w-lg mb-10 reveal font-body" style="transition-delay:0.2s">
+            Criamos sites, lojas online, cardápios digitais e automações com chatbots para empresas que querem <strong class="text-slate-800">vender mais</strong>, atender melhor e parecerem mais profissionais no digital.
+          </p>
+          <div class="flex flex-wrap gap-4 mb-14 reveal" style="transition-delay:0.3s">
+            <a href="https://wa.me/5579998532051?text=Olá!%20Quero%20um%20orçamento%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn-primary text-base">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Quero um orçamento grátis
             </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+            <a href="#portfolio" class="btn-outline text-base">Ver portfólio</a>
+          </div>
 
-  <!-- ========== HERO ========== -->
-  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden grid-bg" aria-label="Apresentação">
-
-    <!-- Background orbs -->
-    <div class="orb w-96 h-96 bg-gold-500/10 top-20 -right-20" aria-hidden="true"></div>
-    <div class="orb w-72 h-72 bg-gold-600/8 bottom-40 -left-10" aria-hidden="true"></div>
-    <div class="orb w-56 h-56 bg-amber-900/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
-      <div class="max-w-4xl">
-
-        <!-- Badge -->
-        <div class="inline-flex items-center gap-2 glass-light px-4 py-2 rounded-full mb-8 reveal">
-          <span class="w-2 h-2 bg-gold-400 rounded-full animate-pulse" aria-hidden="true"></span>
-          <span class="font-body text-xs font-500 text-stone-300 tracking-widest uppercase">Agência Digital Premium</span>
+          <!-- Social proof numbers -->
+          <div class="flex flex-wrap gap-8 reveal" style="transition-delay:0.4s">
+            <div>
+              <div class="stat-number text-3xl font-800 text-primary" data-target="150">0</div>
+              <div class="text-sm text-slate-500 font-body">Projetos entregues</div>
+            </div>
+            <div class="w-px bg-slate-200"></div>
+            <div>
+              <div class="stat-number text-3xl font-800 text-primary" data-target="98">0</div>
+              <div class="text-sm text-slate-500 font-body">% de satisfação</div>
+            </div>
+            <div class="w-px bg-slate-200"></div>
+            <div>
+              <div class="stat-number text-3xl font-800 text-primary" data-target="5">0</div>
+              <div class="text-sm text-slate-500 font-body">Anos de experiência</div>
+            </div>
+          </div>
         </div>
 
-        <!-- Heading -->
-        <h1 class="font-display font-700 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[1.05] tracking-tight text-stone-100 mb-6 reveal reveal-delay-1">
-          Sua empresa<br/>
-          <em class="not-italic text-gradient">vendendo mais</em><br/>
-          no digital.
-        </h1>
-
-        <!-- Subheadline -->
-        <p class="font-body font-300 text-lg sm:text-xl text-stone-400 max-w-2xl leading-relaxed mb-10 reveal reveal-delay-2">
-          Sites profissionais, lojas online, cardápios digitais e chatbots que trabalham 24h por você — para que sua empresa apareça, convença e venda mais todos os dias.
-        </p>
-
-        <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row gap-4 mb-16 reveal reveal-delay-3">
-          <a href="https://wa.me/5579998532051?text=Olá!%20Quero%20transformar%20minha%20presença%20digital%20com%20a%20Vertex%20Solutions."
-             target="_blank" rel="noopener noreferrer"
-             class="btn-primary cursor-pointer inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-body font-600 text-base text-white"
-             aria-label="Começar projeto no WhatsApp">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            Começar meu projeto
-          </a>
-          <a href="#cases" class="btn-outline cursor-pointer inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-body font-500 text-base text-stone-300">
-            Ver cases de sucesso
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
-        </div>
-
-        <!-- Stats -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 reveal reveal-delay-4" role="list" aria-label="Números da Vertex Solutions">
-          <div role="listitem" class="text-center sm:text-left">
-            <p class="font-display font-700 text-3xl text-gradient count-animate" data-target="200">0+</p>
-            <p class="font-body text-xs text-stone-500 mt-1 tracking-wide uppercase">Projetos entregues</p>
-          </div>
-          <div role="listitem" class="text-center sm:text-left">
-            <p class="font-display font-700 text-3xl text-gradient count-animate" data-target="98">0%</p>
-            <p class="font-body text-xs text-stone-500 mt-1 tracking-wide uppercase">Clientes satisfeitos</p>
-          </div>
-          <div role="listitem" class="text-center sm:text-left">
-            <p class="font-display font-700 text-3xl text-gradient count-animate" data-target="5">0x</p>
-            <p class="font-body text-xs text-stone-500 mt-1 tracking-wide uppercase">Aumento médio de vendas</p>
-          </div>
-          <div role="listitem" class="text-center sm:text-left">
-            <p class="font-display font-700 text-3xl text-gradient">24/7</p>
-            <p class="font-body text-xs text-stone-500 mt-1 tracking-wide uppercase">Suporte ativo</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" aria-hidden="true">
-      <span class="font-body text-xs text-stone-600 tracking-widest uppercase">Scroll</span>
-      <div class="w-px h-12 bg-gradient-to-b from-gold-500/50 to-transparent"></div>
-    </div>
-  </section>
-
-  <!-- Gold divider -->
-  <div class="gold-line w-full opacity-30" aria-hidden="true"></div>
-
-  <!-- ========== SERVICES ========== -->
-  <section id="servicos" class="py-24 lg:py-32" aria-label="Nossos Serviços">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Section header -->
-      <div class="max-w-2xl mb-16">
-        <p class="font-body text-xs font-500 text-gold-500 tracking-widest uppercase mb-4 reveal">O que fazemos</p>
-        <h2 class="font-display font-700 text-4xl sm:text-5xl text-stone-100 leading-tight mb-6 reveal reveal-delay-1">
-          Soluções digitais que<br/><span class="text-gradient">geram resultado real</span>
-        </h2>
-        <p class="font-body font-300 text-stone-400 text-lg leading-relaxed reveal reveal-delay-2">
-          Cada serviço foi criado para resolver um problema específico do seu negócio — e transformar visitantes em clientes pagantes.
-        </p>
-      </div>
-
-      <!-- Services grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Site Profissional -->
-        <article class="service-card glass rounded-2xl p-8 cursor-pointer reveal reveal-delay-1" aria-label="Site Profissional">
-          <div class="flex items-start gap-5">
-            <div class="flex-shrink-0 w-14 h-14 bg-gold-500/10 rounded-xl flex items-center justify-center border border-gold-500/20" aria-hidden="true">
-              <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </div>
-            <div class="flex-1">
-              <h3 class="font-display font-600 text-xl text-stone-100 mb-2">Site Profissional</h3>
-              <p class="font-body font-300 text-stone-400 text-sm leading-relaxed mb-4">
-                Sites que passam credibilidade, aparecem no Google e convertem visitantes em contatos — rápidos, responsivos e otimizados para SEO.
-              </p>
-              <ul class="space-y-2" role="list">
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Design exclusivo e identidade visual forte
-                </li>
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Otimizado para aparecer no Google (SEO)
-                </li>
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Carrega em menos de 2 segundos
-                </li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- Loja Online -->
-        <article class="service-card glass rounded-2xl p-8 cursor-pointer reveal reveal-delay-2" aria-label="Loja Online">
-          <div class="flex items-start gap-5">
-            <div class="flex-shrink-0 w-14 h-14 bg-gold-500/10 rounded-xl flex items-center justify-center border border-gold-500/20" aria-hidden="true">
-              <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-            </div>
-            <div class="flex-1">
-              <h3 class="font-display font-600 text-xl text-stone-100 mb-2">Loja Online</h3>
-              <p class="font-body font-300 text-stone-400 text-sm leading-relaxed mb-4">
-                E-commerce completo com pagamentos integrados, gestão de estoque e experiência de compra fluida que aumenta a conversão.
-              </p>
-              <ul class="space-y-2" role="list">
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Pix, cartão, boleto integrados
-                </li>
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Painel de gestão simplificado
-                </li>
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Integração com WhatsApp e e-mail
-                </li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- Cardápio Digital -->
-        <article class="service-card glass rounded-2xl p-8 cursor-pointer reveal reveal-delay-3" aria-label="Cardápio Digital">
-          <div class="flex items-start gap-5">
-            <div class="flex-shrink-0 w-14 h-14 bg-gold-500/10 rounded-xl flex items-center justify-center border border-gold-500/20" aria-hidden="true">
-              <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            </div>
-            <div class="flex-1">
-              <h3 class="font-display font-600 text-xl text-stone-100 mb-2">Cardápio Digital</h3>
-              <p class="font-body font-300 text-stone-400 text-sm leading-relaxed mb-4">
-                QR Code elegante com cardápio online. Seus clientes acessam pelo celular, sem papel, sem custo de impressão, com atualização instantânea.
-              </p>
-              <ul class="space-y-2" role="list">
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Atualização de preços em tempo real
-                </li>
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Pedidos direto pelo WhatsApp
-                </li>
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Design que valoriza seus produtos
-                </li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- Chatbots -->
-        <article class="service-card glass rounded-2xl p-8 cursor-pointer reveal reveal-delay-4" aria-label="Automação com Chatbots">
-          <div class="flex items-start gap-5">
-            <div class="flex-shrink-0 w-14 h-14 bg-gold-500/10 rounded-xl flex items-center justify-center border border-gold-500/20" aria-hidden="true">
-              <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center gap-3 mb-2">
-                <h3 class="font-display font-600 text-xl text-stone-100">Automação com Chatbot</h3>
-                <span class="font-body text-xs bg-gold-500/20 text-gold-400 px-2 py-0.5 rounded-full border border-gold-500/30">Popular</span>
+        <!-- Right: Visual -->
+        <div class="relative flex items-center justify-center reveal-right" style="transition-delay:0.2s">
+          <!-- Main floating visual -->
+          <div class="relative w-full max-w-[480px] mx-auto" style="animation: float 6s ease-in-out infinite;">
+            <!-- Main device mockup -->
+            <div class="relative bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-100" style="box-shadow: 0 30px 80px rgba(30,64,175,0.15);">
+              <!-- Browser bar -->
+              <div class="bg-slate-50 border-b border-slate-100 px-4 py-3 flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                <div class="flex-1 mx-4 bg-white rounded-full border border-slate-200 px-3 py-1 text-xs text-slate-400 flex items-center gap-2">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  meusite.com.br
+                </div>
               </div>
-              <p class="font-body font-300 text-stone-400 text-sm leading-relaxed mb-4">
-                Atendimento automático no WhatsApp e Instagram, 24 horas por dia. Qualifica leads, responde dúvidas e agenda visitas enquanto você dorme.
-              </p>
-              <ul class="space-y-2" role="list">
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Disponível 24h nos 7 dias da semana
-                </li>
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Integra com seu CRM ou planilha
-                </li>
-                <li class="flex items-center gap-2 font-body text-xs text-stone-400" role="listitem">
-                  <svg class="w-4 h-4 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  Reduz custo com equipe de atendimento
-                </li>
-              </ul>
+              <!-- Page content preview -->
+              <div class="p-6 bg-gradient-to-br from-white to-blue-50">
+                <div class="h-4 bg-primary rounded-full w-3/4 mb-3 opacity-90"></div>
+                <div class="h-3 bg-slate-200 rounded-full w-full mb-2"></div>
+                <div class="h-3 bg-slate-200 rounded-full w-5/6 mb-6"></div>
+                <div class="flex gap-3 mb-6">
+                  <div class="h-9 w-32 rounded-lg bg-primary flex items-center justify-center">
+                    <div class="h-2.5 w-20 bg-white rounded-full opacity-90"></div>
+                  </div>
+                  <div class="h-9 w-24 rounded-lg border-2 border-primary flex items-center justify-center">
+                    <div class="h-2.5 w-14 bg-primary rounded-full opacity-70"></div>
+                  </div>
+                </div>
+                <!-- Cards row -->
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-100">
+                    <div class="w-6 h-6 rounded-lg bg-blue-100 mb-2"></div>
+                    <div class="h-2 bg-slate-200 rounded w-full mb-1"></div>
+                    <div class="h-2 bg-slate-100 rounded w-3/4"></div>
+                  </div>
+                  <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-100">
+                    <div class="w-6 h-6 rounded-lg bg-green-100 mb-2"></div>
+                    <div class="h-2 bg-slate-200 rounded w-full mb-1"></div>
+                    <div class="h-2 bg-slate-100 rounded w-2/3"></div>
+                  </div>
+                  <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-100">
+                    <div class="w-6 h-6 rounded-lg bg-purple-100 mb-2"></div>
+                    <div class="h-2 bg-slate-200 rounded w-full mb-1"></div>
+                    <div class="h-2 bg-slate-100 rounded w-4/5"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating badge 1: Chatbot -->
+            <div class="hero-card absolute -left-12 top-1/3 w-44 hidden sm:block" style="animation: float 5s ease-in-out infinite 1s;">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-7 h-7 rounded-lg bg-green-100 flex items-center justify-center flex-shrink-0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <span class="text-xs font-600 font-heading text-slate-700">Chatbot ativo</span>
+              </div>
+              <p class="text-[10px] text-slate-500 font-body">23 conversas hoje</p>
+              <div class="mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full w-4/5 bg-green-400 rounded-full"></div>
+              </div>
+            </div>
+
+            <!-- Floating badge 2: Venda realizada -->
+            <div class="hero-card absolute -right-12 bottom-1/4 w-44 hidden sm:block" style="animation: float 4s ease-in-out infinite 0.5s;">
+              <div class="flex items-center gap-2 mb-1">
+                <div class="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2.5" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
+                <span class="text-xs font-600 font-heading text-slate-700">Venda realizada</span>
+              </div>
+              <p class="text-lg font-800 font-heading text-primary">+R$ 1.280</p>
+              <p class="text-[10px] text-slate-400 font-body">via loja online agora</p>
             </div>
           </div>
-        </article>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- ========== CASES ========== -->
-  <section id="cases" class="py-24 lg:py-32 bg-dark-800/50" aria-label="Cases de Sucesso">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- ============================================================
+       LOGOS / CLIENTES
+  ============================================================ -->
+  <section class="py-12 bg-white border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <p class="text-center text-sm font-medium text-slate-400 font-body mb-8 uppercase tracking-widest">Empresas que já confiam na Vertex</p>
+      <div class="flex flex-wrap justify-center items-center gap-10 opacity-50">
+        <!-- Placeholder logos as text wordmarks -->
+        <span class="font-heading font-700 text-2xl text-slate-400">Bella Moda</span>
+        <span class="font-heading font-700 text-2xl text-slate-400">TechPedidos</span>
+        <span class="font-heading font-700 text-2xl text-slate-400">SaborFácil</span>
+        <span class="font-heading font-700 text-2xl text-slate-400">ClinicaVital</span>
+        <span class="font-heading font-700 text-2xl text-slate-400">AutoElite</span>
+      </div>
+    </div>
+  </section>
 
-      <div class="max-w-2xl mb-16">
-        <p class="font-body text-xs font-500 text-gold-500 tracking-widest uppercase mb-4 reveal">Resultados reais</p>
-        <h2 class="font-display font-700 text-4xl sm:text-5xl text-stone-100 leading-tight mb-6 reveal reveal-delay-1">
-          Empresas que já<br/><span class="text-gradient">transformamos</span>
+  <!-- ============================================================
+       SERVIÇOS
+  ============================================================ -->
+  <section id="servicos" class="py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="text-center mb-16 reveal">
+        <div class="tag-badge mb-4 mx-auto inline-flex">Nossos Serviços</div>
+        <h2 class="font-heading font-800 text-4xl lg:text-5xl text-slate-900 mb-4">
+          Tudo que sua empresa<br/><span class="gradient-text">precisa no digital</span>
         </h2>
-        <p class="font-body font-300 text-stone-400 text-lg leading-relaxed reveal reveal-delay-2">
-          Cada número abaixo representa um negócio que parou de perder clientes e começou a crescer no digital.
+        <p class="text-slate-600 text-lg max-w-xl mx-auto font-body">
+          Soluções completas para você vender mais, atender melhor e se destacar da concorrência.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Cards grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        <!-- Case 1 -->
-        <article class="glass rounded-2xl p-8 reveal reveal-delay-1">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 bg-gold-500/20 rounded-lg flex items-center justify-center" aria-hidden="true">
-              <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-            </div>
-            <div>
-              <p class="font-display font-600 text-sm text-stone-100">Restaurante Mediterrâneo</p>
-              <p class="font-body text-xs text-stone-500">São Paulo, SP</p>
-            </div>
+        <!-- Card 1: Sites -->
+        <div class="service-card bg-white rounded-2xl p-8 border border-slate-100 shadow-sm reveal delay-100">
+          <div class="service-icon-wrapper w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-6">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
           </div>
-          <div class="flex items-baseline gap-1 mb-2">
-            <span class="font-display font-700 text-5xl text-gradient">+240%</span>
-          </div>
-          <p class="font-body font-500 text-sm text-stone-300 mb-3">de pedidos via delivery</p>
-          <p class="font-body font-300 text-xs text-stone-500 leading-relaxed">Após implementarmos o cardápio digital com QR Code e chatbot no WhatsApp, o restaurante triplicou os pedidos online em 60 dias.</p>
-          <div class="gold-line w-full mt-6 opacity-20" aria-hidden="true"></div>
-          <p class="font-body text-xs text-gold-500 mt-4">Cardápio Digital + Chatbot</p>
-        </article>
+          <h3 class="font-heading font-700 text-xl text-slate-900 mb-3">Sites Profissionais</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed mb-5">Sites modernos, rápidos e otimizados para Google que geram credibilidade e atraem clientes todos os dias.</p>
+          <ul class="space-y-2 text-sm text-slate-600 font-body">
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Design exclusivo
+            </li>
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              SEO otimizado
+            </li>
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              100% responsivo
+            </li>
+          </ul>
+        </div>
 
-        <!-- Case 2 -->
-        <article class="glass rounded-2xl p-8 reveal reveal-delay-2 border-gold-500/30">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 bg-gold-500/20 rounded-lg flex items-center justify-center" aria-hidden="true">
-              <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-            </div>
-            <div>
-              <p class="font-display font-600 text-sm text-stone-100">Boutique Feminina Aria</p>
-              <p class="font-body text-xs text-stone-500">Rio de Janeiro, RJ</p>
-            </div>
+        <!-- Card 2: Lojas -->
+        <div class="service-card bg-white rounded-2xl p-8 border border-slate-100 shadow-sm reveal delay-200">
+          <div class="service-icon-wrapper w-14 h-14 rounded-xl bg-green-50 flex items-center justify-center mb-6">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           </div>
-          <div class="flex items-baseline gap-1 mb-2">
-            <span class="font-display font-700 text-5xl text-gradient">R$ 85k</span>
-          </div>
-          <p class="font-body font-500 text-sm text-stone-300 mb-3">em vendas no 1º mês</p>
-          <p class="font-body font-300 text-xs text-stone-500 leading-relaxed">Loja que funcionava só no Instagram agora tem e-commerce próprio, com abandono de carrinho automatizado e pós-venda via chatbot.</p>
-          <div class="gold-line w-full mt-6 opacity-20" aria-hidden="true"></div>
-          <p class="font-body text-xs text-gold-500 mt-4">Loja Online + Automação</p>
-        </article>
+          <h3 class="font-heading font-700 text-xl text-slate-900 mb-3">Lojas Online</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed mb-5">E-commerce completo para vender seus produtos 24h por dia, com pagamento integrado e gestão simples.</p>
+          <ul class="space-y-2 text-sm text-slate-600 font-body">
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Pagamento online
+            </li>
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Gestão de estoque
+            </li>
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Integração PIX/Cartão
+            </li>
+          </ul>
+        </div>
 
-        <!-- Case 3 -->
-        <article class="glass rounded-2xl p-8 reveal reveal-delay-3">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 bg-gold-500/20 rounded-lg flex items-center justify-center" aria-hidden="true">
-              <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </div>
-            <div>
-              <p class="font-display font-600 text-sm text-stone-100">Clínica Vida Plena</p>
-              <p class="font-body text-xs text-stone-500">Belo Horizonte, MG</p>
-            </div>
+        <!-- Card 3: Cardápios -->
+        <div class="service-card bg-white rounded-2xl p-8 border border-slate-100 shadow-sm reveal delay-300">
+          <div class="service-icon-wrapper w-14 h-14 rounded-xl bg-orange-50 flex items-center justify-center mb-6">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           </div>
-          <div class="flex items-baseline gap-1 mb-2">
-            <span class="font-display font-700 text-5xl text-gradient">-70%</span>
+          <h3 class="font-heading font-700 text-xl text-slate-900 mb-3">Cardápios Digitais</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed mb-5">Cardápio online via QR Code para restaurantes e lanchonetes. Fácil de atualizar e impressiona seus clientes.</p>
+          <ul class="space-y-2 text-sm text-slate-600 font-body">
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              QR Code incluso
+            </li>
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Pedidos pelo WhatsApp
+            </li>
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Fotos dos pratos
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 4: Chatbots -->
+        <div class="service-card bg-white rounded-2xl p-8 border border-slate-100 shadow-sm reveal delay-400">
+          <div class="service-icon-wrapper w-14 h-14 rounded-xl bg-purple-50 flex items-center justify-center mb-6">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1" fill="#7C3AED"/><circle cx="12" cy="10" r="1" fill="#7C3AED"/><circle cx="15" cy="10" r="1" fill="#7C3AED"/></svg>
           </div>
-          <p class="font-body font-500 text-sm text-stone-300 mb-3">no custo de atendimento</p>
-          <p class="font-body font-300 text-xs text-stone-500 leading-relaxed">Com chatbot para agendamentos automáticos no WhatsApp, a recepção reduziu 70% das ligações e aumentou a satisfação dos pacientes.</p>
-          <div class="gold-line w-full mt-6 opacity-20" aria-hidden="true"></div>
-          <p class="font-body text-xs text-gold-500 mt-4">Site Profissional + Chatbot</p>
-        </article>
+          <h3 class="font-heading font-700 text-xl text-slate-900 mb-3">Chatbots & Automação</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed mb-5">Atendimento automático no WhatsApp e Instagram 24/7. Responde, qualifica leads e fecha vendas por você.</p>
+          <ul class="space-y-2 text-sm text-slate-600 font-body">
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Atendimento 24h
+            </li>
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Integração WhatsApp
+            </li>
+            <li class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Captação de leads
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RESULTS / STATS BANNER
+  ============================================================ -->
+  <section class="py-16 bg-primary relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-white"></div>
+      <div class="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-white"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-white text-center">
+        <div class="reveal delay-100">
+          <div class="font-heading font-800 text-5xl mb-2" data-target="150" data-suffix="+">0</div>
+          <div class="text-blue-200 font-body text-sm">Projetos entregues</div>
+        </div>
+        <div class="reveal delay-200">
+          <div class="font-heading font-800 text-5xl mb-2" data-target="98" data-suffix="%">0</div>
+          <div class="text-blue-200 font-body text-sm">Clientes satisfeitos</div>
+        </div>
+        <div class="reveal delay-300">
+          <div class="font-heading font-800 text-5xl mb-2" data-target="3" data-suffix="x">0</div>
+          <div class="text-blue-200 font-body text-sm">Aumento médio em vendas</div>
+        </div>
+        <div class="reveal delay-400">
+          <div class="font-heading font-800 text-5xl mb-2" data-target="5" data-suffix=" anos">0</div>
+          <div class="text-blue-200 font-body text-sm">De experiência</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PORTFÓLIO
+  ============================================================ -->
+  <section id="portfolio" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="text-center mb-16 reveal">
+        <div class="tag-badge mb-4 mx-auto inline-flex">Portfólio</div>
+        <h2 class="font-heading font-800 text-4xl lg:text-5xl text-slate-900 mb-4">
+          Cases de <span class="gradient-text">sucesso</span>
+        </h2>
+        <p class="text-slate-600 text-lg max-w-xl mx-auto font-body">
+          Veja como transformamos negócios com nossas soluções digitais.
+        </p>
       </div>
 
-      <!-- CTA cases -->
+      <!-- Portfolio Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="portfolio-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm reveal delay-100">
+          <div class="relative overflow-hidden">
+            <div class="h-52 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
+              <div class="text-center text-white px-6">
+                <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-3">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </div>
+                <p class="font-heading font-700 text-lg">Bella Moda Store</p>
+                <p class="text-blue-200 text-sm font-body">E-commerce de moda feminina</p>
+              </div>
+            </div>
+            <div class="portfolio-overlay absolute inset-0 bg-primary/90 flex items-center justify-center">
+              <a href="https://wa.me/5579998532051?text=Vi%20o%20case%20da%20Bella%20Moda%20e%20quero%20algo%20parecido!" target="_blank" rel="noopener noreferrer" class="bg-white text-primary font-heading font-600 px-5 py-2.5 rounded-full text-sm hover:bg-blue-50 transition-colors cursor-pointer">
+                Quero igual
+              </a>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs bg-blue-50 text-primary font-600 px-3 py-1 rounded-full font-heading">Loja Online</span>
+            </div>
+            <h3 class="font-heading font-700 text-lg text-slate-900 mb-2">Bella Moda Store</h3>
+            <p class="text-slate-600 text-sm font-body mb-4">E-commerce completo com integração de pagamentos e gestão de estoque automatizada.</p>
+            <div class="flex gap-4 pt-3 border-t border-slate-100">
+              <div>
+                <div class="font-heading font-700 text-xl text-primary">+240%</div>
+                <div class="text-xs text-slate-400 font-body">em vendas</div>
+              </div>
+              <div>
+                <div class="font-heading font-700 text-xl text-primary">R$80k</div>
+                <div class="text-xs text-slate-400 font-body">faturamento/mês</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="portfolio-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm reveal delay-200">
+          <div class="relative overflow-hidden">
+            <div class="h-52 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+              <div class="text-center text-white px-6">
+                <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-3">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <p class="font-heading font-700 text-lg">Sabor do Chef</p>
+                <p class="text-orange-200 text-sm font-body">Cardápio digital + pedidos</p>
+              </div>
+            </div>
+            <div class="portfolio-overlay absolute inset-0 bg-orange-600/90 flex items-center justify-center">
+              <a href="https://wa.me/5579998532051?text=Vi%20o%20case%20do%20Sabor%20do%20Chef%20e%20quero%20um%20cardápio%20digital!" target="_blank" rel="noopener noreferrer" class="bg-white text-orange-600 font-heading font-600 px-5 py-2.5 rounded-full text-sm hover:bg-orange-50 transition-colors cursor-pointer">
+                Quero igual
+              </a>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs bg-orange-50 text-orange-600 font-600 px-3 py-1 rounded-full font-heading">Cardápio Digital</span>
+            </div>
+            <h3 class="font-heading font-700 text-lg text-slate-900 mb-2">Sabor do Chef</h3>
+            <p class="text-slate-600 text-sm font-body mb-4">Cardápio digital com QR Code, integração WhatsApp e pedidos automatizados.</p>
+            <div class="flex gap-4 pt-3 border-t border-slate-100">
+              <div>
+                <div class="font-heading font-700 text-xl text-orange-500">+185%</div>
+                <div class="text-xs text-slate-400 font-body">em pedidos</div>
+              </div>
+              <div>
+                <div class="font-heading font-700 text-xl text-orange-500">400+</div>
+                <div class="text-xs text-slate-400 font-body">pedidos/semana</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="portfolio-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm reveal delay-300">
+          <div class="relative overflow-hidden">
+            <div class="h-52 bg-gradient-to-br from-purple-600 to-purple-900 flex items-center justify-center">
+              <div class="text-center text-white px-6">
+                <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-3">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <p class="font-heading font-700 text-lg">TechPedidos</p>
+                <p class="text-purple-200 text-sm font-body">Chatbot de vendas no WhatsApp</p>
+              </div>
+            </div>
+            <div class="portfolio-overlay absolute inset-0 bg-purple-700/90 flex items-center justify-center">
+              <a href="https://wa.me/5579998532051?text=Vi%20o%20case%20do%20TechPedidos%20e%20quero%20um%20chatbot!" target="_blank" rel="noopener noreferrer" class="bg-white text-purple-700 font-heading font-600 px-5 py-2.5 rounded-full text-sm hover:bg-purple-50 transition-colors cursor-pointer">
+                Quero igual
+              </a>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs bg-purple-50 text-purple-700 font-600 px-3 py-1 rounded-full font-heading">Chatbot WhatsApp</span>
+            </div>
+            <h3 class="font-heading font-700 text-lg text-slate-900 mb-2">TechPedidos</h3>
+            <p class="text-slate-600 text-sm font-body mb-4">Chatbot inteligente que qualifica leads e fecha pedidos automaticamente no WhatsApp.</p>
+            <div class="flex gap-4 pt-3 border-t border-slate-100">
+              <div>
+                <div class="font-heading font-700 text-xl text-purple-600">+320%</div>
+                <div class="text-xs text-slate-400 font-body">leads captados</div>
+              </div>
+              <div>
+                <div class="font-heading font-700 text-xl text-purple-600">24h</div>
+                <div class="text-xs text-slate-400 font-body">atendimento</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
       <div class="text-center mt-12 reveal">
-        <a href="https://wa.me/5579998532051?text=Olá!%20Quero%20resultados%20como%20esses%20para%20minha%20empresa."
-           target="_blank" rel="noopener noreferrer"
-           class="btn-primary cursor-pointer inline-flex items-center gap-3 px-8 py-4 rounded-full font-body font-600 text-base text-white"
-           aria-label="Quero resultados assim">
-          Quero resultados assim
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        <a href="https://wa.me/5579998532051?text=Quero%20ver%20mais%20projetos%20da%20Vertex%20Solutions!" target="_blank" rel="noopener noreferrer" class="btn-outline">
+          Ver mais projetos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
       </div>
+
     </div>
   </section>
 
-  <!-- ========== TESTIMONIALS ========== -->
-  <section id="depoimentos" class="py-24 lg:py-32 overflow-hidden" aria-label="Depoimentos de Clientes">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-      <p class="font-body text-xs font-500 text-gold-500 tracking-widest uppercase mb-4 reveal">O que dizem</p>
-      <h2 class="font-display font-700 text-4xl sm:text-5xl text-stone-100 leading-tight reveal reveal-delay-1">
-        Clientes que confiam<br/><span class="text-gradient">na Vertex</span>
-      </h2>
-    </div>
+  <!-- ============================================================
+       COMO FUNCIONA (PROCESSO)
+  ============================================================ -->
+  <section id="processo" class="py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
-    <!-- Carousel -->
-    <div class="relative" aria-label="Carrossel de depoimentos">
-      <!-- Fade edges -->
-      <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-dark-900 to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
-      <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-dark-900 to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
-
-      <div class="overflow-hidden">
-        <div class="testimonial-track">
-          <!-- Testimonial 1 -->
-          <blockquote class="glass rounded-2xl p-6 min-w-80 max-w-sm flex-shrink-0">
-            <div class="flex gap-1 mb-3" aria-label="5 estrelas">
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </div>
-            <p class="font-body font-300 text-sm text-stone-300 leading-relaxed mb-5">"A Vertex transformou nossa presença online. Em menos de 2 meses, triplicamos os pedidos pelo site. O atendimento é impecável e o resultado superou todas as expectativas."</p>
-            <footer class="flex items-center gap-3">
-              <div class="w-9 h-9 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true"><span class="font-body text-xs font-600 text-gold-400">CL</span></div>
-              <div>
-                <p class="font-body font-600 text-xs text-stone-100">Carlos Lima</p>
-                <p class="font-body text-xs text-stone-500">Dono, Padaria São Jorge</p>
-              </div>
-            </footer>
-          </blockquote>
-
-          <!-- Testimonial 2 -->
-          <blockquote class="glass rounded-2xl p-6 min-w-80 max-w-sm flex-shrink-0">
-            <div class="flex gap-1 mb-3" aria-label="5 estrelas">
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </div>
-            <p class="font-body font-300 text-sm text-stone-300 leading-relaxed mb-5">"O chatbot que eles criaram para o nosso Instagram respondeu mais de 400 mensagens na primeira semana sem eu precisar fazer nada. Salvou meu tempo e fechou 12 contratos."</p>
-            <footer class="flex items-center gap-3">
-              <div class="w-9 h-9 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true"><span class="font-body text-xs font-600 text-gold-400">AO</span></div>
-              <div>
-                <p class="font-body font-600 text-xs text-stone-100">Ana Oliveira</p>
-                <p class="font-body text-xs text-stone-500">CEO, Studio AO Eventos</p>
-              </div>
-            </footer>
-          </blockquote>
-
-          <!-- Testimonial 3 -->
-          <blockquote class="glass rounded-2xl p-6 min-w-80 max-w-sm flex-shrink-0">
-            <div class="flex gap-1 mb-3" aria-label="5 estrelas">
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </div>
-            <p class="font-body font-300 text-sm text-stone-300 leading-relaxed mb-5">"Antes do e-commerce da Vertex, vendia só no físico. Hoje, 60% do faturamento vem da loja online. O design é lindo, o sistema é rápido e o suporte sempre responde."</p>
-            <footer class="flex items-center gap-3">
-              <div class="w-9 h-9 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true"><span class="font-body text-xs font-600 text-gold-400">RF</span></div>
-              <div>
-                <p class="font-body font-600 text-xs text-stone-100">Rafael Ferreira</p>
-                <p class="font-body text-xs text-stone-500">Fundador, RF Calçados</p>
-              </div>
-            </footer>
-          </blockquote>
-
-          <!-- Testimonial 4 -->
-          <blockquote class="glass rounded-2xl p-6 min-w-80 max-w-sm flex-shrink-0">
-            <div class="flex gap-1 mb-3" aria-label="5 estrelas">
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </div>
-            <p class="font-body font-300 text-sm text-stone-300 leading-relaxed mb-5">"Profissionalismo acima da média. Entregaram o site 3 dias antes do prazo, com animações lindas e tudo funcionando perfeitamente no celular. Super recomendo!"</p>
-            <footer class="flex items-center gap-3">
-              <div class="w-9 h-9 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true"><span class="font-body text-xs font-600 text-gold-400">MS</span></div>
-              <div>
-                <p class="font-body font-600 text-xs text-stone-100">Mariana Santos</p>
-                <p class="font-body text-xs text-stone-500">Diretora, Clínica DermaCare</p>
-              </div>
-            </footer>
-          </blockquote>
-
-          <!-- Duplicate for infinite loop -->
-          <blockquote class="glass rounded-2xl p-6 min-w-80 max-w-sm flex-shrink-0" aria-hidden="true">
-            <div class="flex gap-1 mb-3"><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-            <p class="font-body font-300 text-sm text-stone-300 leading-relaxed mb-5">"A Vertex transformou nossa presença online. Em menos de 2 meses, triplicamos os pedidos pelo site. O atendimento é impecável e o resultado superou todas as expectativas."</p>
-            <footer class="flex items-center gap-3"><div class="w-9 h-9 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-body text-xs font-600 text-gold-400">CL</span></div><div><p class="font-body font-600 text-xs text-stone-100">Carlos Lima</p><p class="font-body text-xs text-stone-500">Dono, Padaria São Jorge</p></div></footer>
-          </blockquote>
-          <blockquote class="glass rounded-2xl p-6 min-w-80 max-w-sm flex-shrink-0" aria-hidden="true">
-            <div class="flex gap-1 mb-3"><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-            <p class="font-body font-300 text-sm text-stone-300 leading-relaxed mb-5">"O chatbot que eles criaram para o nosso Instagram respondeu mais de 400 mensagens na primeira semana sem eu precisar fazer nada. Salvou meu tempo e fechou 12 contratos."</p>
-            <footer class="flex items-center gap-3"><div class="w-9 h-9 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-body text-xs font-600 text-gold-400">AO</span></div><div><p class="font-body font-600 text-xs text-stone-100">Ana Oliveira</p><p class="font-body text-xs text-stone-500">CEO, Studio AO Eventos</p></div></footer>
-          </blockquote>
-          <blockquote class="glass rounded-2xl p-6 min-w-80 max-w-sm flex-shrink-0" aria-hidden="true">
-            <div class="flex gap-1 mb-3"><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-            <p class="font-body font-300 text-sm text-stone-300 leading-relaxed mb-5">"Antes do e-commerce da Vertex, vendia só no físico. Hoje, 60% do faturamento vem da loja online. O design é lindo, o sistema é rápido e o suporte sempre responde."</p>
-            <footer class="flex items-center gap-3"><div class="w-9 h-9 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-body text-xs font-600 text-gold-400">RF</span></div><div><p class="font-body font-600 text-xs text-stone-100">Rafael Ferreira</p><p class="font-body text-xs text-stone-500">Fundador, RF Calçados</p></div></footer>
-          </blockquote>
-          <blockquote class="glass rounded-2xl p-6 min-w-80 max-w-sm flex-shrink-0" aria-hidden="true">
-            <div class="flex gap-1 mb-3"><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-            <p class="font-body font-300 text-sm text-stone-300 leading-relaxed mb-5">"Profissionalismo acima da média. Entregaram o site 3 dias antes do prazo, com animações lindas e tudo funcionando perfeitamente no celular. Super recomendo!"</p>
-            <footer class="flex items-center gap-3"><div class="w-9 h-9 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-body text-xs font-600 text-gold-400">MS</span></div><div><p class="font-body font-600 text-xs text-stone-100">Mariana Santos</p><p class="font-body text-xs text-stone-500">Diretora, Clínica DermaCare</p></div></footer>
-          </blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== FAQ ========== -->
-  <section id="faq" class="py-24 lg:py-32 bg-dark-800/30" aria-label="Perguntas Frequentes">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="text-center mb-14">
-        <p class="font-body text-xs font-500 text-gold-500 tracking-widest uppercase mb-4 reveal">Dúvidas</p>
-        <h2 class="font-display font-700 text-4xl sm:text-5xl text-stone-100 leading-tight reveal reveal-delay-1">
-          Perguntas <span class="text-gradient">frequentes</span>
+      <div class="text-center mb-16 reveal">
+        <div class="tag-badge mb-4 mx-auto inline-flex">Como Funciona</div>
+        <h2 class="font-heading font-800 text-4xl lg:text-5xl text-slate-900 mb-4">
+          Do zero ao ar em<br/><span class="gradient-text">poucos dias</span>
         </h2>
-      </div>
-
-      <div class="space-y-3" role="list">
-
-        <div class="faq-item glass rounded-xl overflow-hidden cursor-pointer reveal reveal-delay-1" role="listitem">
-          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
-            <span class="font-body font-500 text-base text-stone-100">Quanto tempo leva para entregar meu projeto?</span>
-            <svg class="faq-icon w-5 h-5 text-gold-400 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
-          </button>
-          <div class="faq-answer px-6">
-            <p class="font-body font-300 text-sm text-stone-400 leading-relaxed pb-6">Depende do escopo, mas em geral: sites profissionais em 7 a 14 dias, lojas online em 14 a 21 dias, cardápios digitais em 3 a 5 dias, e chatbots em 5 a 10 dias. Trabalhamos com prazo definido em contrato — sem enrolação.</p>
-          </div>
-        </div>
-
-        <div class="faq-item glass rounded-xl overflow-hidden cursor-pointer reveal reveal-delay-2" role="listitem">
-          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
-            <span class="font-body font-500 text-base text-stone-100">Preciso ter domínio e hospedagem?</span>
-            <svg class="faq-icon w-5 h-5 text-gold-400 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
-          </button>
-          <div class="faq-answer px-6">
-            <p class="font-body font-300 text-sm text-stone-400 leading-relaxed pb-6">Não se preocupe com isso. Cuidamos de toda a parte técnica: aquisição do domínio, configuração da hospedagem, SSL (cadeado de segurança), e-mails profissionais. Você só precisa nos dizer o nome da sua empresa.</p>
-          </div>
-        </div>
-
-        <div class="faq-item glass rounded-xl overflow-hidden cursor-pointer reveal reveal-delay-3" role="listitem">
-          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
-            <span class="font-body font-500 text-base text-stone-100">O site vai funcionar bem no celular?</span>
-            <svg class="faq-icon w-5 h-5 text-gold-400 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
-          </button>
-          <div class="faq-answer px-6">
-            <p class="font-body font-300 text-sm text-stone-400 leading-relaxed pb-6">100%. Todos os nossos projetos são desenvolvidos com foco em mobile primeiro. Mais de 70% dos acessos acontecem pelo celular — e nós sabemos disso. Seu site vai carregar rápido e parecer profissional em qualquer tela.</p>
-          </div>
-        </div>
-
-        <div class="faq-item glass rounded-xl overflow-hidden cursor-pointer reveal reveal-delay-4" role="listitem">
-          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
-            <span class="font-body font-500 text-base text-stone-100">Vocês oferecem suporte após a entrega?</span>
-            <svg class="faq-icon w-5 h-5 text-gold-400 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
-          </button>
-          <div class="faq-answer px-6">
-            <p class="font-body font-300 text-sm text-stone-400 leading-relaxed pb-6">Sim. Oferecemos 30 dias de suporte gratuito após a entrega para ajustes e correções. Depois disso, temos planos de manutenção mensal para quem quer manter o site sempre atualizado, seguro e funcionando perfeitamente.</p>
-          </div>
-        </div>
-
-        <div class="faq-item glass rounded-xl overflow-hidden cursor-pointer reveal" role="listitem">
-          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" aria-expanded="false">
-            <span class="font-body font-500 text-base text-stone-100">Como funciona o processo de criação?</span>
-            <svg class="faq-icon w-5 h-5 text-gold-400 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
-          </button>
-          <div class="faq-answer px-6">
-            <p class="font-body font-300 text-sm text-stone-400 leading-relaxed pb-6">Simples: 1) Reunião de briefing para entender seu negócio e objetivos. 2) Proposta e contrato. 3) Desenvolvimento com aprovação em etapas. 4) Entrega, treinamento e go-live. Você participa de todo o processo e tem controle total sobre o resultado.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== CONTACT / CTA ========== -->
-  <section id="contato" class="py-24 lg:py-32 relative overflow-hidden" aria-label="Contato">
-
-    <!-- Background glow -->
-    <div class="orb w-96 h-96 bg-gold-500/8 top-0 left-1/2 -translate-x-1/2" aria-hidden="true"></div>
-
-    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- CTA Block -->
-      <div class="glass rounded-3xl p-10 md:p-14 text-center reveal">
-        <div class="inline-flex items-center gap-2 glass-light px-4 py-2 rounded-full mb-8">
-          <span class="w-2 h-2 bg-green-400 rounded-full" aria-hidden="true"></span>
-          <span class="font-body text-xs font-500 text-stone-300 tracking-widest uppercase">Disponível agora</span>
-        </div>
-
-        <h2 class="font-display font-700 text-4xl sm:text-5xl lg:text-6xl text-stone-100 leading-tight mb-6">
-          Pronto para<br/><span class="text-gradient">transformar</span><br/>seu negócio?
-        </h2>
-
-        <p class="font-body font-300 text-lg text-stone-400 max-w-xl mx-auto leading-relaxed mb-10">
-          Fale com a nossa equipe agora pelo WhatsApp. Em minutos você recebe uma proposta personalizada para o seu negócio — sem custo e sem compromisso.
+        <p class="text-slate-600 text-lg max-w-xl mx-auto font-body">
+          Um processo simples e transparente para você ter a solução perfeita sem complicação.
         </p>
+      </div>
 
-        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-          <a href="https://wa.me/5579998532051?text=Olá!%20Quero%20um%20orçamento%20para%20minha%20empresa."
-             target="_blank" rel="noopener noreferrer"
-             class="btn-primary animate-pulse-gold cursor-pointer inline-flex items-center justify-center gap-3 px-10 py-5 rounded-full font-body font-600 text-lg text-white"
-             aria-label="Solicitar orçamento gratuito no WhatsApp">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            Solicitar orçamento gratuito
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Step 1 -->
+        <div class="process-step text-center reveal delay-100">
+          <div class="w-14 h-14 rounded-full bg-primary text-white font-heading font-800 text-xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-primary/30">1</div>
+          <h3 class="font-heading font-700 text-lg text-slate-900 mb-2">Conversa inicial</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed">Entendemos suas necessidades, objetivo e público-alvo através de uma reunião rápida pelo WhatsApp.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="process-step text-center reveal delay-200">
+          <div class="w-14 h-14 rounded-full bg-primary text-white font-heading font-800 text-xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-primary/30">2</div>
+          <h3 class="font-heading font-700 text-lg text-slate-900 mb-2">Proposta & Design</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed">Apresentamos uma proposta personalizada com protótipo visual para sua aprovação antes de começarmos.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="process-step text-center reveal delay-300">
+          <div class="w-14 h-14 rounded-full bg-primary text-white font-heading font-800 text-xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-primary/30">3</div>
+          <h3 class="font-heading font-700 text-lg text-slate-900 mb-2">Desenvolvimento</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed">Desenvolvemos sua solução com atualizações frequentes para você acompanhar o progresso em tempo real.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="process-step text-center reveal delay-400">
+          <div class="w-14 h-14 rounded-full bg-primary text-white font-heading font-800 text-xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-primary/30">4</div>
+          <h3 class="font-heading font-700 text-lg text-slate-900 mb-2">Entrega & Suporte</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed">Lançamos sua solução e oferecemos suporte contínuo para garantir que tudo funcione perfeitamente.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DEPOIMENTOS
+  ============================================================ -->
+  <section id="depoimentos" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+      <div class="text-center mb-16 reveal">
+        <div class="tag-badge mb-4 mx-auto inline-flex">Depoimentos</div>
+        <h2 class="font-heading font-800 text-4xl lg:text-5xl text-slate-900 mb-4">
+          O que nossos clientes<br/><span class="gradient-text">estão dizendo</span>
+        </h2>
+        <p class="text-slate-600 text-lg max-w-xl mx-auto font-body">
+          Resultados reais de empresas reais que cresceram com a Vertex Solutions.
+        </p>
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card bg-surface rounded-2xl p-8 border border-slate-100 reveal delay-100">
+          <!-- Stars -->
+          <div class="flex gap-1 mb-5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <!-- Quote -->
+          <blockquote class="text-slate-700 font-body text-sm leading-relaxed mb-6 italic">
+            "A Vertex criou nossa loja online em tempo recorde. Em 2 meses já triplicamos nossas vendas. O investimento se pagou no primeiro mês!"
+          </blockquote>
+          <!-- Author -->
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-heading font-700 text-base flex-shrink-0">
+              A
+            </div>
+            <div>
+              <p class="font-heading font-700 text-sm text-slate-900">Ana Carvalho</p>
+              <p class="text-xs text-slate-500 font-body">Fundadora, Bella Moda Store</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card bg-primary rounded-2xl p-8 reveal delay-200" style="box-shadow: 0 20px 50px rgba(30,64,175,0.25);">
+          <!-- Stars -->
+          <div class="flex gap-1 mb-5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <!-- Quote -->
+          <blockquote class="text-white font-body text-sm leading-relaxed mb-6 italic">
+            "O cardápio digital transformou nosso restaurante. Os clientes adoram, os pedidos aumentaram 185% e economizamos com impressão. Recomendo demais!"
+          </blockquote>
+          <!-- Author -->
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center text-white font-heading font-700 text-base flex-shrink-0">
+              R
+            </div>
+            <div>
+              <p class="font-heading font-700 text-sm text-white">Roberto Menezes</p>
+              <p class="text-xs text-blue-200 font-body">Chef & Proprietário, Sabor do Chef</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card bg-surface rounded-2xl p-8 border border-slate-100 reveal delay-300">
+          <!-- Stars -->
+          <div class="flex gap-1 mb-5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <!-- Quote -->
+          <blockquote class="text-slate-700 font-body text-sm leading-relaxed mb-6 italic">
+            "O chatbot da Vertex atende nossos clientes 24h por dia. Nossa equipe de vendas triplicou a produtividade e não perdemos mais nenhum lead."
+          </blockquote>
+          <!-- Author -->
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-heading font-700 text-base flex-shrink-0">
+              C
+            </div>
+            <div>
+              <p class="font-heading font-700 text-sm text-slate-900">Carlos Drummond</p>
+              <p class="text-xs text-slate-500 font-body">CEO, TechPedidos</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA SECTION
+  ============================================================ -->
+  <section class="py-24 cta-bg relative overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-blue-400/20 blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-blue-900/30 blur-3xl"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative">
+      <div class="reveal">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-8">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse inline-block"></span>
+          <span class="text-white text-sm font-body">Vagas limitadas este mês</span>
+        </div>
+        <h2 class="font-heading font-800 text-4xl lg:text-6xl text-white mb-6 leading-tight">
+          Pronto para levar<br/>seu negócio para<br/>o próximo nível?
+        </h2>
+        <p class="text-blue-200 text-lg mb-10 font-body max-w-xl mx-auto">
+          Fale agora com nosso time e receba uma proposta personalizada gratuitamente. Sem compromisso.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a href="https://wa.me/5579998532051?text=Olá!%20Quero%20uma%20proposta%20gratuita%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="bg-white text-primary font-heading font-700 px-8 py-4 rounded-xl hover:bg-blue-50 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl inline-flex items-center gap-3 text-base cursor-pointer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Falar no WhatsApp agora
           </a>
         </div>
-
-        <!-- Trust signals -->
-        <div class="flex flex-wrap items-center justify-center gap-6 text-stone-500" role="list" aria-label="Garantias">
-          <div class="flex items-center gap-2" role="listitem">
-            <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            <span class="font-body text-xs">Sem contratos longos</span>
-          </div>
-          <div class="flex items-center gap-2" role="listitem">
-            <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span class="font-body text-xs">Resposta em até 2h</span>
-          </div>
-          <div class="flex items-center gap-2" role="listitem">
-            <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            <span class="font-body text-xs">Orçamento 100% gratuito</span>
-          </div>
-          <div class="flex items-center gap-2" role="listitem">
-            <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-            <span class="font-body text-xs">200+ clientes satisfeitos</span>
-          </div>
-        </div>
+        <p class="text-blue-300 text-sm mt-6 font-body">Resposta em até 5 minutos • Orçamento 100% gratuito</p>
       </div>
     </div>
   </section>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="border-t border-white/5 py-12" role="contentinfo">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="bg-slate-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
 
         <!-- Brand -->
         <div class="md:col-span-2">
-          <a href="#" class="flex items-center gap-3 mb-4 cursor-pointer" aria-label="Vertex Solutions">
-            <div class="w-8 h-8" aria-hidden="true">
-              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <polygon points="18,2 34,32 2,32" stroke="url(#gold-grad-footer)" stroke-width="2" fill="none"/>
-                <polygon points="18,10 28,28 8,28" fill="url(#gold-grad-footer)" opacity="0.3"/>
-                <defs><linearGradient id="gold-grad-footer" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient></defs>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" fill="white" opacity="0.9"/>
+                <path d="M2 17l10 5 10-5" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+                <path d="M2 12l10 5 10-5" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
               </svg>
             </div>
-            <span class="font-display font-600 text-lg text-stone-100">Vertex<span class="text-gradient"> Solutions</span></span>
-          </a>
-          <p class="font-body font-300 text-sm text-stone-500 leading-relaxed max-w-xs">
-            Transformamos empresas com soluções digitais que vendem, atendem e impressionam — 24 horas por dia.
+            <span class="font-heading font-700 text-xl">Vertex<span class="text-primary-light"> Solutions</span></span>
+          </div>
+          <p class="text-slate-400 font-body text-sm leading-relaxed max-w-sm mb-5">
+            Soluções digitais que vendem por você. Sites, lojas online, cardápios digitais e automações com chatbots.
           </p>
+          <a href="https://wa.me/5579998532051" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-green-400 hover:text-green-300 transition-colors font-body text-sm cursor-pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            (79) 99985-32051
+          </a>
         </div>
 
-        <!-- Services -->
-        <nav aria-label="Serviços">
-          <p class="font-body font-600 text-xs text-stone-400 tracking-widest uppercase mb-4">Serviços</p>
-          <ul class="space-y-2" role="list">
-            <li><a href="#servicos" class="font-body font-300 text-sm text-stone-500 hover:text-gold-400 transition-colors cursor-pointer">Sites Profissionais</a></li>
-            <li><a href="#servicos" class="font-body font-300 text-sm text-stone-500 hover:text-gold-400 transition-colors cursor-pointer">Lojas Online</a></li>
-            <li><a href="#servicos" class="font-body font-300 text-sm text-stone-500 hover:text-gold-400 transition-colors cursor-pointer">Cardápios Digitais</a></li>
-            <li><a href="#servicos" class="font-body font-300 text-sm text-stone-500 hover:text-gold-400 transition-colors cursor-pointer">Chatbots & Automação</a></li>
-          </ul>
-        </nav>
-
-        <!-- Contact -->
+        <!-- Serviços -->
         <div>
-          <p class="font-body font-600 text-xs text-stone-400 tracking-widest uppercase mb-4">Contato</p>
-          <ul class="space-y-2" role="list">
+          <h4 class="font-heading font-700 text-sm uppercase tracking-wider text-slate-300 mb-4">Serviços</h4>
+          <ul class="space-y-3">
+            <li><a href="#servicos" class="text-slate-400 hover:text-white text-sm font-body transition-colors">Sites Profissionais</a></li>
+            <li><a href="#servicos" class="text-slate-400 hover:text-white text-sm font-body transition-colors">Lojas Online</a></li>
+            <li><a href="#servicos" class="text-slate-400 hover:text-white text-sm font-body transition-colors">Cardápios Digitais</a></li>
+            <li><a href="#servicos" class="text-slate-400 hover:text-white text-sm font-body transition-colors">Chatbots & Automação</a></li>
+          </ul>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="font-heading font-700 text-sm uppercase tracking-wider text-slate-300 mb-4">Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#portfolio" class="text-slate-400 hover:text-white text-sm font-body transition-colors">Portfólio</a></li>
+            <li><a href="#processo" class="text-slate-400 hover:text-white text-sm font-body transition-colors">Como Funciona</a></li>
+            <li><a href="#depoimentos" class="text-slate-400 hover:text-white text-sm font-body transition-colors">Depoimentos</a></li>
             <li>
-              <a href="https://wa.me/5579998532051" target="_blank" rel="noopener noreferrer"
-                 class="flex items-center gap-2 font-body font-300 text-sm text-stone-500 hover:text-gold-400 transition-colors cursor-pointer">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                WhatsApp
-              </a>
-            </li>
-            <li>
-              <a href="mailto:contato@vertexsolutions.com.br" class="font-body font-300 text-sm text-stone-500 hover:text-gold-400 transition-colors cursor-pointer">
-                contato@vertexsolutions.com.br
+              <a href="https://wa.me/5579998532051?text=Olá!%20Quero%20um%20orçamento." target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white text-sm font-body transition-colors">
+                Orçamento Grátis
               </a>
             </li>
           </ul>
         </div>
+
       </div>
 
-      <div class="gold-line w-full opacity-15 mb-8" aria-hidden="true"></div>
-
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="font-body font-300 text-xs text-stone-600">© 2025 Vertex Solutions. Todos os direitos reservados.</p>
-        <p class="font-body font-300 text-xs text-stone-600">Feito com precisão para empresas que querem crescer.</p>
+      <!-- Bottom bar -->
+      <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-slate-500 text-sm font-body">© 2024 Vertex Solutions. Todos os direitos reservados.</p>
+        <p class="text-slate-600 text-xs font-body">Feito com excelência no Brasil 🇧🇷</p>
       </div>
     </div>
   </footer>
 
-  <!-- ========== FLOATING WHATSAPP ========== -->
-  <a href="https://wa.me/5579998532051?text=Olá!%20Vim%20pelo%20site%20e%20quero%20saber%20mais."
-     target="_blank" rel="noopener noreferrer"
-     class="whatsapp-fab fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-400 rounded-full flex items-center justify-center cursor-pointer transition-colors duration-200 shadow-lg shadow-green-900/30"
-     aria-label="Abrir conversa no WhatsApp">
-    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <!-- ============================================================
+       WHATSAPP FLOATING BUTTON
+  ============================================================ -->
+  <a href="https://wa.me/5579998532051?text=Olá!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20soluções%20da%20Vertex." target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Falar no WhatsApp">
+    <div class="whatsapp-pulse"></div>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 
-  <!-- ========== SCRIPTS ========== -->
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
   <script>
-    // Navbar scroll effect
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 60) {
-        navbar.style.background = 'rgba(10, 9, 8, 0.92)';
-        navbar.style.backdropFilter = 'blur(20px)';
-        navbar.style.borderBottom = '1px solid rgba(202, 138, 4, 0.1)';
-      } else {
-        navbar.style.background = 'transparent';
-        navbar.style.backdropFilter = 'none';
-        navbar.style.borderBottom = 'none';
-      }
-    }, { passive: true });
-
-    // Mobile menu
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
+    // Mobile menu toggle
+    const toggle = document.getElementById('mobile-toggle');
+    const menu = document.getElementById('mobile-menu');
     const iconOpen = document.getElementById('icon-open');
     const iconClose = document.getElementById('icon-close');
+    let menuOpen = false;
 
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-      iconOpen.classList.toggle('hidden', isOpen);
-      iconClose.classList.toggle('hidden', !isOpen);
+    toggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      menu.classList.toggle('hidden', !menuOpen);
+      iconOpen.classList.toggle('hidden', menuOpen);
+      iconClose.classList.toggle('hidden', !menuOpen);
     });
 
-    // Close menu on nav click
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-      });
-    });
+    function closeMobile() {
+      menuOpen = false;
+      menu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
 
-    // Intersection Observer for reveal
+    // Intersection Observer for reveal animations
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    revealEls.forEach(el => observer.observe(el));
 
-    // FAQ accordion
-    document.querySelectorAll('.faq-toggle').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const isOpen = item.classList.contains('open');
+    // Animate counters
+    function animateCounter(el) {
+      const target = parseInt(el.getAttribute('data-target'));
+      const suffix = el.getAttribute('data-suffix') || '';
+      const duration = 2000;
+      const step = target / (duration / 16);
+      let current = 0;
 
-        // Close all
-        document.querySelectorAll('.faq-item').forEach(i => {
-          i.classList.remove('open');
-          i.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
-        });
-
-        // Open clicked
-        if (!isOpen) {
-          item.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
         }
-      });
-    });
-
-    // Animate numbers on scroll
-    function animateCounter(el, target, suffix) {
-      let start = 0;
-      const duration = 1800;
-      const step = (timestamp) => {
-        if (!start) start = timestamp;
-        const progress = Math.min((timestamp - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.floor(eased * target) + suffix;
-        if (progress < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+        el.textContent = Math.floor(current) + suffix;
+      }, 16);
     }
 
+    const counterEls = document.querySelectorAll('[data-target]');
     const counterObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseInt(el.dataset.target);
-          const text = el.textContent;
-          const suffix = text.replace(/[0-9]/g, '');
-          animateCounter(el, target, suffix);
-          counterObserver.unobserve(el);
+        if (entry.isIntersecting && !entry.target.dataset.animated) {
+          entry.target.dataset.animated = 'true';
+          animateCounter(entry.target);
         }
       });
     }, { threshold: 0.5 });
 
-    document.querySelectorAll('.count-animate').forEach(el => counterObserver.observe(el));
+    counterEls.forEach(el => counterObserver.observe(el));
 
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        const id = a.getAttribute('href');
-        if (id === '#') return;
-        const target = document.querySelector(id);
-        if (target) {
-          e.preventDefault();
-          const navH = navbar.offsetHeight;
-          const top = target.getBoundingClientRect().top + window.scrollY - navH - 16;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      });
-    });
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.08)';
+      } else {
+        navbar.style.boxShadow = 'none';
+      }
+    }, { passive: true });
   </script>
+
 </body>
 </html>
